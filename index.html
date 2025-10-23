@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Symptom Chatbot</title>
+</head>
+<body style="font-family: Arial; margin: 30px;">
+    <h1>Symptom Checker</h1>
+    <form method="POST">
+        <label>Select a symptom:</label>
+        <select name="symptom" required>
+            <option value="">-- Choose one --</option>
+            {% for s in symptoms %}
+                <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Check</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Predicted Disease: {{ prediction }}</h2>
+    {% endif %}
+</body>
+</html>
